@@ -1,0 +1,12 @@
+# Сборка Java
+java/out/
+*.class
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+# Локальные базы данных и результаты замеров
+*.db
+python/bench.json
+# Временные файлы Word
+~$*
