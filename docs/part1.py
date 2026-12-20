@@ -76,7 +76,7 @@ def plural(n, one, few, many):
 
 def annotation(r, st):
     r.structural("Аннотация", toc=False)
-    r.par("Отчёт содержит ___ с. без учёта приложений, "
+    r.par(f"Отчёт содержит {st.get('pages', '___')} с. без учёта приложений, "
           + ", ".join([plural(st['fig'], "рисунок", "рисунка", "рисунков"),
                        plural(st['tab'], "таблицу", "таблицы", "таблиц"),
                        plural(st['formula'], "формулу", "формулы", "формул"),
@@ -99,7 +99,7 @@ def annotation(r, st):
           "размещены в репозитории Git.")
 
     r.structural("Annotation", toc=False)
-    r.par(f"The report contains ___ pages excluding appendices, {st['fig']} figures, "
+    r.par(f"The report contains {st.get('pages', '___')} pages excluding appendices, {st['fig']} figures, "
           f"{st['tab']} tables, {st['formula']} formulas, {st['src']} references and 4 appendices.")
     r.par("Keywords: computer club, esports, business process, BPMN, booking, pricing, dynamic "
           "programming, Python, Java, SQLite, Scrum.")
@@ -185,7 +185,7 @@ def chapter1(r):
         ("SQLite", "3.50.4", "встраиваемая СУБД для физической модели данных"),
         ("Git", "2.53.0", "система контроля версий"),
         ("flake8 / pylint / mypy", "7.5 / 4.1 / 2.4", "статический анализ кода на Python"),
-        ("Zed", "актуальная",
+        ("Zed", "1.33.0",
          "редактор кода: подсветка и автодополнение через языковые серверы (LSP) для Python "
          "и Java, встроенный терминал, работа с Git"),
         ("matplotlib", "3.11", "построение схем алгоритмов, моделей и графиков"),

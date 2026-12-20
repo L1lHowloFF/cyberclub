@@ -232,6 +232,19 @@ class Report:
             for row in t.rows:
                 for i, w in enumerate(widths):
                     row.cells[i].width = Cm(w)
+        # таблица на всю ширину текста (16,5 см)
+        tblPr = t._tbl.tblPr
+        tblW = tblPr.find(qn("w:tblW"))
+        if tblW is None:
+            tblW = OxmlElement("w:tblW")
+            tblPr.append(tblW)
+        tblW.set(qn("w:type"), "pct")
+        tblW.set(qn("w:w"), "5000")
+        # шапка не отрывается от первой строки данных (нет «висячих» шапок)
+        for row in t.rows[:2]:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    p.paragraph_format.keep_with_next = True
         after = self.doc.add_paragraph()
         after.paragraph_format.first_line_indent = Cm(0)
         after.paragraph_format.line_spacing = 1.0

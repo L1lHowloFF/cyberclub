@@ -27,7 +27,10 @@ def build(stats):
 
 
 if __name__ == "__main__":
+    import sys
     _, st = build({"fig": 0, "tab": 0, "formula": 0, "src": 0})
+    if len(sys.argv) > 1:
+        st["pages"] = int(sys.argv[1])
     st["tab"] += 1                      # таблица глоссария входит в основную часть
     r, _ = build(st)
     r.save(OUT)
