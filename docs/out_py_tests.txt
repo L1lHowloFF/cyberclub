@@ -1,0 +1,39 @@
+test_t24_adult_night (test_club.TestAccess.test_t24_adult_night) ... ok
+test_t25_minor_night (test_club.TestAccess.test_t25_minor_night) ... ok
+test_t26_minor_day (test_club.TestAccess.test_t26_minor_day) ... ok
+test_t27_birthday_today (test_club.TestAccess.test_t27_birthday_today) ... ok
+test_t20_found (test_club.TestAdjacent.test_t20_found) ... ok
+test_t21_gap_in_positions (test_club.TestAdjacent.test_t21_gap_in_positions) ... ok
+test_t22_unsorted_input (test_club.TestAdjacent.test_t22_unsorted_input) ... ok
+test_t23_not_enough (test_club.TestAdjacent.test_t23_not_enough) ... ok
+test_t01_free_gap (test_club.TestConflict.test_t01_free_gap) ... ok
+test_t02_overlap_middle (test_club.TestConflict.test_t02_overlap_middle) ... ok
+test_t03_touching_borders_allowed (test_club.TestConflict.test_t03_touching_borders_allowed) ... ok
+test_t04_cover_whole (test_club.TestConflict.test_t04_cover_whole) ... ok
+test_t05_empty_schedule (test_club.TestConflict.test_t05_empty_schedule) ... ok
+test_t06_invalid_interval (test_club.TestConflict.test_t06_invalid_interval) ... ok
+test_t07_matches_linear (test_club.TestConflict.test_t07_matches_linear) ... ok
+test_t08_free_seats_zone_and_repair (test_club.TestConflict.test_t08_free_seats_zone_and_repair) ... ok
+test_t09_single_window (test_club.TestCost.test_t09_single_window) ... ok
+test_t10_cross_window (test_club.TestCost.test_t10_cross_window) ... ok
+test_t11_cross_midnight (test_club.TestCost.test_t11_cross_midnight) ... ok
+test_t12_minutes_round_up (test_club.TestCost.test_t12_minutes_round_up) ... ok
+test_t13_bad_grid (test_club.TestCost.test_t13_bad_grid) ... ok
+test_t14_zero_length (test_club.TestCost.test_t14_zero_length) ... ok
+test_t28_full_visit (test_club.TestDatabase.test_t28_full_visit) ... ok
+test_t29_double_booking (test_club.TestDatabase.test_t29_double_booking) ... ok
+test_t30_zero_balance (test_club.TestDatabase.test_t30_zero_balance) ... ok
+test_t31_fk_constraint (test_club.TestDatabase.test_t31_fk_constraint) ... ok
+test_t32_check_constraint (test_club.TestDatabase.test_t32_check_constraint) ... ok
+test_t33_night_package_filter (test_club.TestDatabase.test_t33_night_package_filter) ... ok
+test_t34_seat_busy (test_club.TestDatabase.test_t34_seat_busy) ... ok
+test_t15_zero_hours (test_club.TestPlan.test_t15_zero_hours) ... ok
+test_t16_package_better (test_club.TestPlan.test_t16_package_better) ... ok
+test_t17_mixed (test_club.TestPlan.test_t17_mixed) ... ok
+test_t18_overbuy_is_cheaper (test_club.TestPlan.test_t18_overbuy_is_cheaper) ... ok
+test_t19_brute_force (test_club.TestPlan.test_t19_brute_force) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.017s
+
+OK
