@@ -10,3 +10,4 @@ __pycache__/
 python/bench.json
 # Временные файлы Word
 ~$*
+docs/scan/

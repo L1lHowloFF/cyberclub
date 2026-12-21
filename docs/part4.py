@@ -187,6 +187,14 @@ OK
           "оборачивается в REST API (Spring Boot), БД переносится в PostgreSQL, добавляются "
           "клиент для игровых ПК и онлайн-бронирование.")
 
+    r.h2("Выводы по главе 4")
+    r.par("Физическая модель в SQLite закрепляет правила на уровне базы данных: внешние "
+          "ключи, ограничения CHECK и уникальность не дают сохранить двойную бронь, "
+          "отрицательный баланс или несуществующего гостя. 58 тестов на Python и Java "
+          "прошли, пять найденных ошибок исправлены и закреплены тестами, статические "
+          "анализаторы не выдают замечаний. Код, схема, данные и документация хранятся в "
+          "одном репозитории Git, поэтому результат воспроизводится на любом компьютере.")
+
 
 def conclusion(r):
     r.structural("Заключение")
@@ -220,7 +228,7 @@ def conclusion(r):
           "информационной системы компьютерного клуба. Его можно использовать как основу "
           "выпускной квалификационной работы.")
 
-    r.structural("Conclusion")
+    r.structural("Conclusion", new_page=False)
     r.par("During the training practice on the topic “Operation of an esports club” all "
           "assigned tasks were completed.")
     r.bullets([
@@ -385,8 +393,8 @@ def appendices(r):
     r.structural("Приложение А")
     r.par("(обязательное)", align="center")
     r.par("Листинг процедурной реализации на Python", align="center", bold=True, space_after=6)
-    _listing(r, "Листинг А.1 — Модуль python/club.py", "python/club.py")
-    _listing(r, "Листинг А.2 — Модуль тестов python/test_club.py", "python/test_club.py")
+    _listing(r, "Листинг А.1 – Модуль python/club.py", "python/club.py")
+    _listing(r, "Листинг А.2 – Модуль тестов python/test_club.py", "python/test_club.py")
 
     r.appendix = "Б"
     r.structural("Приложение Б")
@@ -396,19 +404,27 @@ def appendices(r):
         sorted((ROOT / "java" / "test").rglob("*.java"))
     for k, f in enumerate(files, 1):
         rel = f.relative_to(ROOT).as_posix()
-        _listing(r, f"Листинг Б.{k} — {rel}", rel, size=9)
+        _listing(r, f"Листинг Б.{k} – {rel}", rel, size=9)
 
     r.appendix = "В"
     r.structural("Приложение В")
     r.par("(обязательное)", align="center")
     r.par("Скрипт физической модели данных", align="center", bold=True, space_after=6)
-    _listing(r, "Листинг В.1 — db/schema.sql", "db/schema.sql")
-    _listing(r, "Листинг В.2 — db/seed.sql (тестовые данные)", "db/seed.sql")
+    _listing(r, "Листинг В.1 – db/schema.sql", "db/schema.sql")
+    _listing(r, "Листинг В.2 – db/seed.sql (тестовые данные)", "db/seed.sql")
 
     r.appendix = "Г"
     r.structural("Приложение Г")
     r.par("(обязательное)", align="center")
     r.par("Протоколы тестирования", align="center", bold=True, space_after=6)
-    for cap, rel in (("Листинг Г.1 — Протокол unittest (Python)", "docs/out_py_tests.txt"),
-                     ("Листинг Г.2 — Протокол ClubTests (Java)", "docs/out_java_tests.txt")):
+    for cap, rel in (("Листинг Г.1 – Протокол unittest (Python)", "docs/out_py_tests.txt"),
+                     ("Листинг Г.2 – Протокол ClubTests (Java)", "docs/out_java_tests.txt")):
         _listing(r, cap, rel)
+
+    r.appendix = "Д"
+    r.structural("Приложение Д")
+    r.par("(справочное)", align="center")
+    r.par("Glossary", align="center", bold=True, space_after=6)
+    from part1 import GLOSSARY_EN
+    for term, d in GLOSSARY_EN:
+        r.par(f"{term} – {d}")

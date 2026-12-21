@@ -75,47 +75,154 @@ def plural(n, one, few, many):
 
 
 def annotation(r, st):
-    r.structural("Аннотация", toc=False)
+    r.structural("Аннотация")
+    r.par("УДК 004.42", indent=False)
+    r.par("Яковлев А. В. Работа киберспортивного клуба. Отчёт по учебной практике. "
+          "Группа ИКБО-21-24. Москва, РТУ МИРЭА, 2026.")
     r.par(f"Отчёт содержит {st.get('pages', '___')} с. без учёта приложений, "
           + ", ".join([plural(st['fig'], "рисунок", "рисунка", "рисунков"),
                        plural(st['tab'], "таблицу", "таблицы", "таблиц"),
                        plural(st['formula'], "формулу", "формулы", "формул"),
                        plural(st['src'], "источник", "источника", "источников"),
-                       "4 приложения"]) + ".")
-    r.par("Ключевые слова: компьютерный клуб, киберспорт, бизнес-процесс, BPMN, бронирование, "
+                       "5 приложений"]) + ".")
+    r.par("В работе рассмотрена деятельность компьютерного (киберспортивного) клуба "
+          "(ОКВЭД 2 93.29.4) и его основной бизнес-процесс «Обслуживание гостя»: бронирование "
+          "игрового места, допуск гостя, игровой сеанс, тарификация и оплата. Разработано ядро "
+          "информационной системы «Киберклуб». Оно проверяет пересечение броней и ищет "
+          "свободные места за O(log n) на место, поминутно рассчитывает стоимость сеанса по "
+          "тарифным окнам суток, подбирает самую выгодную для гостя комбинацию пакетов "
+          "времени методом динамического программирования и находит соседние места для "
+          "команды. Решение реализовано процедурно на Python 3.14 и объектно-ориентированно "
+          "на Java 26, данные хранятся в SQLite с ограничениями целостности. Корректность "
+          "подтверждена 58 автоматическими тестами.")
+    r.par("Ключевые слова — компьютерный клуб, киберспорт, бизнес-процесс, BPMN, бронирование, "
           "тарификация, динамическое программирование, Python, Java, SQLite, Scrum.")
-    r.par("Объект исследования — деятельность компьютерного (киберспортивного) клуба как вида "
-          "экономической деятельности (ОКВЭД 2 93.29.4 «Деятельность компьютерных клубов»). "
-          "Предмет — основной бизнес-процесс «Обслуживание гостя клуба»: бронирование игрового "
-          "места, допуск гостя, проведение игрового сеанса, тарификация и оплата.")
-    r.par("Предлагаемое проектное решение — ядро информационной системы «Киберклуб», которое "
-          "автоматизирует четыре операции процесса: проверку пересечения броней и поиск свободных "
-          "мест за O(log n) на место, поминутный расчёт стоимости сеанса по тарифным окнам суток, "
-          "подбор самой выгодной для гостя комбинации пакетов времени методом динамического "
-          "программирования и поиск соседних мест для команды. Решение реализовано дважды — "
-          "процедурно на Python 3.14 и объектно-ориентированно на Java 26; данные хранятся в "
-          "СУБД SQLite с ограничениями целостности. Корректность подтверждена 58 автоматическими "
-          "тестами (34 для Python и 24 для Java), исходный код, схема базы данных и документация "
-          "размещены в репозитории Git.")
 
-    r.structural("Annotation", toc=False)
-    r.par(f"The report contains {st.get('pages', '___')} pages excluding appendices, {st['fig']} figures, "
-          f"{st['tab']} tables, {st['formula']} formulas, {st['src']} references and 4 appendices.")
-    r.par("Keywords: computer club, esports, business process, BPMN, booking, pricing, dynamic "
-          "programming, Python, Java, SQLite, Scrum.")
-    r.par("The object of the study is the operation of a computer (esports) club as a type of "
-          "economic activity (Russian classification code OKVED 2 93.29.4 “Activities of computer "
-          "clubs”). The subject is the core business process “Guest service”: booking a gaming "
-          "seat, admitting the guest, running a gaming session, pricing and payment.")
-    r.par("The proposed solution is the core of the “CyberClub” information system that automates "
-          "four operations of the process: booking-conflict detection and free-seat search in "
-          "O(log n) per seat, per-minute session pricing across daily tariff windows, selection "
-          "of the cheapest combination of time packages for the guest by dynamic programming, and "
-          "search for adjacent seats for a team. The solution is implemented twice — procedurally "
-          "in Python 3.14 and in an object-oriented way in Java 26; data are stored in SQLite with "
-          "integrity constraints. Correctness is confirmed by 58 automated tests (34 in Python and "
-          "24 in Java); the source code, database schema and documentation are kept in a Git "
-          "repository.")
+    r.structural("Abstract", new_page=False)
+    r.par("The report studies the operation of a computer (esports) club (Russian activity "
+          "code OKVED 2 93.29.4) and its core business process “Guest service”: booking a "
+          "gaming seat, admitting the guest, running a session, pricing and payment. The core "
+          "of the “CyberClub” information system has been developed. It detects booking "
+          "conflicts and finds free seats in O(log n) per seat, prices a session per minute "
+          "across daily tariff windows, selects the cheapest combination of time packages by "
+          "dynamic programming and finds adjacent seats for a team. The solution is "
+          "implemented procedurally in Python 3.14 and in an object-oriented way in Java 26; "
+          "data are stored in SQLite with integrity constraints. Correctness is confirmed by "
+          "58 automated tests.")
+    r.par("Keywords — computer club, esports, business process, BPMN, booking, pricing, "
+          "dynamic programming, Python, Java, SQLite, Scrum.")
+
+
+GLOSSARY = [
+    ("Баланс", "Balance", "предоплаченные средства гостя, с которых списывается оплата сеанса."),
+    ("Бизнес-процесс", "Business process", "совокупность действий, преобразующих входы в "
+     "результат, ценный для клиента."),
+    ("Бронирование", "Booking", "резервирование игрового места на интервал времени."),
+    ("Буткемп", "Bootcamp", "командная комната для тренировок."),
+    ("Внешний ключ", "Foreign key", "атрибут, ссылающийся на первичный ключ другой таблицы."),
+    ("Вычислительная сложность", "Computational complexity", "зависимость затрат времени "
+     "и памяти алгоритма от размера входных данных."),
+    ("Двоичный поиск", "Binary search", "поиск в упорядоченном массиве делением интервала "
+     "пополам."),
+    ("Динамическое программирование", "Dynamic programming", "метод решения задачи через "
+     "решения перекрывающихся подзадач."),
+    ("Зона", "Zone", "часть зала с одинаковым оборудованием и тарифом."),
+    ("Игровое место", "Gaming seat", "рабочее место с игровым компьютером и периферией."),
+    ("Игровой сеанс", "Gaming session", "фактический период игры гостя на месте."),
+    ("Интерфейс", "Interface", "контракт, задающий набор методов без их реализации."),
+    ("Киберспорт", "Esports", "вид спорта, в котором соревнования проводятся с "
+     "использованием компьютерных игр."),
+    ("Компьютерный клуб", "Computer club", "организация, предоставляющая платный доступ к "
+     "игровым компьютерам и консолям."),
+    ("Модульный тест", "Unit test", "автоматическая проверка отдельной функции или класса."),
+    ("Наследование", "Inheritance", "механизм ООП, при котором класс расширяет другой класс."),
+    ("Пакет времени", "Time package", "фиксированная цена за заданное число часов игры."),
+    ("Персональные данные", "Personal data", "информация, относящаяся к определённому "
+     "физическому лицу."),
+    ("Система контроля версий", "Version control system", "система учёта изменений файлов."),
+    ("Скрам", "Scrum", "гибкий фреймворк командной разработки короткими итерациями — "
+     "спринтами."),
+    ("Тарифное окно", "Tariff window", "интервал суток с фиксированной ценой часа."),
+]
+
+GLOSSARY_EN = [
+    ("Balance", "the guest’s prepaid funds from which sessions are paid."),
+    ("Binary search", "searching a sorted array by repeatedly halving the interval."),
+    ("Booking", "reserving a gaming seat for a time interval."),
+    ("Bootcamp", "a team room for training."),
+    ("Business process", "a set of activities that turns inputs into a result valuable "
+     "to the customer."),
+    ("Computational complexity", "how an algorithm’s time and memory grow with input size."),
+    ("Computer club", "an organisation that provides paid access to gaming computers and "
+     "consoles."),
+    ("Dynamic programming", "solving a problem through solutions of overlapping subproblems."),
+    ("Esports", "a sport in which competitions are held in computer games."),
+    ("Foreign key", "an attribute that refers to the primary key of another table."),
+    ("Gaming seat", "a workstation with a gaming computer and peripherals."),
+    ("Gaming session", "the actual period of play of a guest at a seat."),
+    ("Inheritance", "an OOP mechanism by which a class extends another class."),
+    ("Interface", "a contract that declares methods without implementing them."),
+    ("Personal data", "any information relating to an identified individual."),
+    ("Scrum", "an agile framework for team development in short iterations called sprints."),
+    ("Tariff window", "a part of the day with a fixed price per hour."),
+    ("Time package", "a fixed price for a given number of hours of play."),
+    ("Unit test", "an automated check of a single function or class."),
+    ("Version control system", "a system that records changes to files."),
+    ("Zone", "a part of the hall with the same equipment and tariff."),
+]
+
+ABBREVIATIONS = [
+    "БД – база данных.",
+    "ИС – информационная система.",
+    "ОКВЭД – Общероссийский классификатор видов экономической деятельности.",
+    "ООП – объектно-ориентированное программирование.",
+    "ПД – персональные данные.",
+    "ПК – персональный компьютер.",
+    "СУБД – система управления базами данных.",
+    "BPMN (Business Process Model and Notation) – нотация моделирования бизнес-процессов.",
+    "DDL (Data Definition Language) – подмножество SQL для описания структуры данных.",
+    "ER (Entity–Relationship) – модель «сущность — связь».",
+    "JDK (Java Development Kit) – комплект средств разработки на Java.",
+    "LSP (Language Server Protocol) – протокол взаимодействия редактора с языковым сервером.",
+    "SP (Story Point) – условная единица оценки трудоёмкости пользовательской истории.",
+    "SQL (Structured Query Language) – язык структурированных запросов.",
+    "UML (Unified Modeling Language) – унифицированный язык моделирования.",
+    "UTF-8 – способ кодирования символов Unicode.",
+]
+
+
+def glossary_front(r):
+    r.structural("Глоссарий")
+    for ru, en, d in GLOSSARY:
+        r.par(f"{ru} ({en}) – {d}")
+
+
+def abbreviations(r):
+    r.structural("Список принятых сокращений")
+    for a in ABBREVIATIONS:
+        r.par(a)
+
+    r.structural("Нормативные и методические документы", new_page=False)
+    r.par("Инструкции по практикам на осенний семестр 2026/2027 учебного года. Раздел "
+          "«Учебная практика — для студентов». РТУ МИРЭА. Состав отчёта определён по этой "
+          "инструкции и индивидуальному заданию.")
+    r.par("Отчёт оформлен по ГОСТ 7.32-2017 «Отчёт о научно-исследовательской работе. "
+          "Структура и правила оформления», библиографические описания — по ГОСТ Р 7.0.100-2018, "
+          "схемы алгоритмов — по ГОСТ 19.701-90 «Схемы алгоритмов, программ, данных и систем».")
+    r.par("Предметная область регулируется Федеральным законом от 27.07.2006 № 152-ФЗ "
+          "«О персональных данных»: клуб хранит ФИО, телефон и дату рождения гостей, поэтому "
+          "в системе предусмотрено согласие на обработку ПД, а в репозитории хранятся только "
+          "вымышленные данные.")
+    r.par("Статья 1261 ГК РФ охраняет исходный текст и объектный код программы как "
+          "литературное произведение. Используемые программные средства распространяются на "
+          "следующих условиях: Python — лицензия PSF; OpenJDK — GPLv2 с исключением "
+          "Classpath; SQLite — общественное достояние; Git — GPLv2; редактор Zed — GPL-3.0; "
+          "библиотеки matplotlib и python-docx — лицензии matplotlib (на основе PSF) и MIT. "
+          "Ни одна из лицензий не ограничивает учебное использование.")
+    r.par("Оформление кода проверено по рекомендациям PEP 8 (Python) и Code Conventions for "
+          "the Java Programming Language: имена функций Python записаны через подчёркивание "
+          "(has_conflict), классы Java — с прописной буквы (BookingService), методы — со "
+          "строчной (hasConflict).")
 
 
 def contents(r):
@@ -167,9 +274,10 @@ def introduction(r):
           "ER-моделирование, асимптотический анализ алгоритмов, процедурное и объектно-"
           "ориентированное программирование, модульное и интеграционное тестирование, "
           "статический анализ кода.")
-    r.par("Отчёт состоит из введения, четырёх разделов, соответствующих этапам практики, "
-          "заключения на русском и английском языках, двуязычного глоссария, списка "
-          "использованных источников и приложений с исходным кодом.")
+    r.par("Отчёт состоит из аннотации на русском и английском языках, глоссария, списка "
+          "сокращений, введения, четырёх разделов, соответствующих этапам практики, заключения "
+          "на русском и английском языках, списка использованных источников и пяти приложений: "
+          "исходный код, скрипт базы данных, протоколы тестов и глоссарий на английском языке.")
 
 
 def chapter1(r):
@@ -427,3 +535,12 @@ def chapter1(r):
           "которые расходятся между источниками, в тексте всегда указывается, чья это оценка. "
           "Библиографические описания оформлены по ГОСТ Р 7.0.100-2018, ссылки на электронные "
           "ресурсы — с датой обращения.")
+
+    r.h2("Выводы по главе 1")
+    r.par("Компьютерный клуб — массовый и быстро растущий вид деятельности со своим кодом "
+          "ОКВЭД 93.29.4 и заметными правовыми ограничениями: персональные данные гостей и "
+          "«комендантский час» для несовершеннолетних. Основной процесс клуба — продажа "
+          "игрового времени — состоит из повторяющихся операций с местами, интервалами и "
+          "деньгами. Ошибки в этих операциях стоят клубу выручки и штрафов, поэтому именно "
+          "они выбраны для автоматизации. Среда разработки и репозиторий подготовлены, "
+          "источники отобраны по свежести и типу.")

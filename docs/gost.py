@@ -29,6 +29,10 @@ def _set_font(run_or_style, name=FONT, size=14, bold=None, italic=None):
         rfonts.set(qn(a), name)
 
 
+# стр. 1–5 отчёта — подписанные титульный лист, задание и рабочий график (сканы)
+FIRST_PAGE = 6
+
+
 class Report:
     def __init__(self):
         self.doc = Document()
@@ -41,9 +45,12 @@ class Report:
         s.left_margin, s.right_margin = Cm(3.0), Cm(1.5)
         s.top_margin, s.bottom_margin = Cm(2.0), Cm(2.0)
         s.footer_distance = Cm(1.0)
-        s.different_first_page_header_footer = True
+        s.different_first_page_header_footer = False
         self._styles()
         self._page_numbers(s)
+        pg = OxmlElement("w:pgNumType")
+        pg.set(qn("w:start"), str(FIRST_PAGE))
+        s._sectPr.append(pg)
 
     # ------------------------------------------------------------------ стили
     def _styles(self):
@@ -156,15 +163,17 @@ class Report:
         p.paragraph_format.first_line_indent = Cm(0)
         p.add_run().add_break(WD_BREAK.PAGE)
 
-    def structural(self, title, toc=True):
-        """Структурный элемент: ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ и т.п. — с новой страницы, по центру."""
+    def structural(self, title, toc=True, new_page=True):
+        """Структурный элемент: ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ и т.п. — по центру, обычно с новой страницы."""
         if not toc:
             p = self.par(title.upper(), align="center", bold=True, space_after=12)
-            p.paragraph_format.page_break_before = True
+            p.paragraph_format.page_break_before = new_page
             p.paragraph_format.keep_with_next = True
             return p
         h = self.doc.add_heading(level=1)
-        h.paragraph_format.page_break_before = True
+        h.paragraph_format.page_break_before = new_page
+        if not new_page:
+            h.paragraph_format.space_before = Pt(18)
         h.alignment = WD_ALIGN_PARAGRAPH.CENTER
         h.paragraph_format.first_line_indent = Cm(0)
         r = h.add_run(title.upper())
@@ -206,7 +215,7 @@ class Report:
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.line_spacing = 1.0
         p.add_run().add_picture(path, width=Cm(width_cm))
-        c = self.par(f"Рисунок {num} — {caption}", align="center", space_after=6)
+        c = self.par(f"Рисунок {num} – {caption}", align="center", space_after=6)
         return num
 
     def next_fig(self):
@@ -219,12 +228,16 @@ class Report:
     def table(self, caption, header, rows, widths=None, size=12, align=None):
         self.tab_no += 1
         num = f"{self.appendix}.{self.tab_no}" if self.appendix else str(self.tab_no)
-        cap = self.par(f"Таблица {num} — {caption}", align="left", indent=False, keep_next=True)
+        cap = self.par(f"Таблица {num} – {caption}", align="left", indent=False, keep_next=True)
         cap.paragraph_format.space_before = Pt(6)
         t = self.doc.add_table(rows=1, cols=len(header))
         t.style = "Table Grid"
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         self._row(t.rows[0], header, size, bold=True, center=True)
+        for cell in t.rows[0].cells:
+            shd = OxmlElement("w:shd")
+            shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), "E7E6E6")
+            cell._tc.get_or_add_tcPr().append(shd)
         self._repeat_header(t.rows[0])
         for r in rows:
             self._row(t.add_row(), r, size, align=align)
