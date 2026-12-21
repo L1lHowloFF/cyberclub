@@ -11,3 +11,4 @@ python/bench.json
 # Временные файлы Word
 ~$*
 docs/scan/
+docs/*.pdf
