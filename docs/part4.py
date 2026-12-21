@@ -389,30 +389,50 @@ def _listing(r, caption, path, size=9):
     r.code((ROOT / path).read_text(encoding="utf-8"), size=size)
 
 
+PY_KEY = ["has_conflict", "find_free_seats", "calc_session_cost", "best_payment_plan",
+          "find_adjacent_seats", "check_access"]
+JAVA_KEY = ["model/Seat.java", "service/BookingService.java", "pricing/TimeWindowPricing.java",
+            "pricing/PackagePlanner.java", "service/SeatFinder.java"]
+
+
+def _py_functions(names):
+    """Исходный текст выбранных функций модуля club.py (без изменений, через ast)."""
+    import ast
+    src = (ROOT / "python" / "club.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    parts = [ast.get_source_segment(src, n) for n in tree.body
+             if isinstance(n, ast.FunctionDef) and n.name in names]
+    return "\n\n\n".join(parts)
+
+
 def appendices(r):
     r.appendix = "А"
     r.structural("Приложение А")
     r.par("(обязательное)", align="center")
-    r.par("Листинг процедурной реализации на Python", align="center", bold=True, space_after=6)
-    _listing(r, "Листинг А.1 – Модуль python/club.py", "python/club.py")
-    _listing(r, "Листинг А.2 – Модуль тестов python/test_club.py", "python/test_club.py")
+    r.par("Ключевые функции процедурной реализации на Python", align="center", bold=True,
+          space_after=6)
+    r.par("Приведены функции, реализующие алгоритмы А1–А4 и правило допуска. Полный текст "
+          "модуля python/club.py и тестов python/test_club.py находится в репозитории "
+          "https://github.com/L1lHowloFF/cyberclub.")
+    r.listing_caption("Листинг А.1 – Алгоритмы А1–А4 и правило допуска (python/club.py)")
+    r.code(_py_functions(PY_KEY), size=9)
 
     r.appendix = "Б"
     r.structural("Приложение Б")
     r.par("(обязательное)", align="center")
-    r.par("Листинг объектно-ориентированной реализации на Java", align="center", bold=True, space_after=6)
-    files = sorted((ROOT / "java" / "src").rglob("*.java")) + \
-        sorted((ROOT / "java" / "test").rglob("*.java"))
-    for k, f in enumerate(files, 1):
-        rel = f.relative_to(ROOT).as_posix()
-        _listing(r, f"Листинг Б.{k} – {rel}", rel, size=9)
+    r.par("Ключевые классы объектно-ориентированной реализации на Java", align="center",
+          bold=True, space_after=6)
+    r.par("Приведены абстрактный класс места и классы, реализующие алгоритмы А1–А4. Остальные "
+          "27 файлов пакета ru.mirea.cyberclub и тесты ClubTests находятся в репозитории.")
+    for k, rel in enumerate(JAVA_KEY, 1):
+        path = f"java/src/ru/mirea/cyberclub/{rel}"
+        _listing(r, f"Листинг Б.{k} – {path}", path, size=9)
 
     r.appendix = "В"
     r.structural("Приложение В")
     r.par("(обязательное)", align="center")
     r.par("Скрипт физической модели данных", align="center", bold=True, space_after=6)
     _listing(r, "Листинг В.1 – db/schema.sql", "db/schema.sql")
-    _listing(r, "Листинг В.2 – db/seed.sql (тестовые данные)", "db/seed.sql")
 
     r.appendix = "Г"
     r.structural("Приложение Г")

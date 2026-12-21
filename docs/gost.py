@@ -34,7 +34,7 @@ FIRST_PAGE = 6
 
 
 class Report:
-    def __init__(self):
+    def __init__(self, front=False):
         self.doc = Document()
         self.fig_no = 0
         self.tab_no = 0
@@ -47,10 +47,23 @@ class Report:
         s.footer_distance = Cm(1.0)
         s.different_first_page_header_footer = False
         self._styles()
-        self._page_numbers(s)
-        pg = OxmlElement("w:pgNumType")
-        pg.set(qn("w:start"), str(FIRST_PAGE))
-        s._sectPr.append(pg)
+        self.front = front
+        self._no_break = False
+        if not front:
+            # PDF-версия: тело отчёта без стр. 1–5 (их заменяют сканы), нумерация с 6
+            self._page_numbers(s)
+            pg = OxmlElement("w:pgNumType")
+            pg.set(qn("w:start"), str(FIRST_PAGE))
+            s._sectPr.append(pg)
+
+    def begin_body(self):
+        """DOCX-версия: после титула, задания и графика — новый раздел с номерами страниц."""
+        if not self.front:
+            return
+        sec = self.doc.add_section(WD_SECTION.NEW_PAGE)
+        sec.footer.is_linked_to_previous = False
+        self._page_numbers(sec)
+        self._no_break = True
 
     # ------------------------------------------------------------------ стили
     def _styles(self):
@@ -165,6 +178,8 @@ class Report:
 
     def structural(self, title, toc=True, new_page=True):
         """Структурный элемент: ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ и т.п. — по центру, обычно с новой страницы."""
+        if self._no_break:
+            new_page, self._no_break = False, False
         if not toc:
             p = self.par(title.upper(), align="center", bold=True, space_after=12)
             p.paragraph_format.page_break_before = new_page
